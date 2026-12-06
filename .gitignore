@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pyo
+build_tmp/
+preview_300.png
+preview_*.png
+temp_*.html
+temp_*.png
