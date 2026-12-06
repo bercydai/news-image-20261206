@@ -11,7 +11,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 REPO_ROOT = Path(__file__).resolve().parent
 ASSETS_DIR = REPO_ROOT / "assets"
@@ -45,7 +45,6 @@ def svg_washington() -> str:
   </defs>
   <rect width="220" height="72" fill="url(#sky4)"/>
   <rect y="50" width="220" height="22" fill="#172A4A"/>
-  <!-- US Capitol dome silhouette (kept in upper 48px) -->
   <g fill="#E9EEF5" transform="translate(14,3)">
     <rect x="6" y="34" width="72" height="12" rx="1"/>
     <rect x="20" y="25" width="44" height="10"/>
@@ -59,12 +58,11 @@ def svg_washington() -> str:
       <rect x="60" y="36" width="4" height="8"/><rect x="68" y="36" width="4" height="8"/>
     </g>
   </g>
-  <!-- Retirement 2028 graphic -->
   <g transform="translate(106,8)">
     <rect x="0" y="2" width="98" height="38" rx="4" fill="#11223E" stroke="#7FA8DC" stroke-width="1.2"/>
     <text x="49" y="20" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="16" fill="#F2BE38">2028</text>
     <line x1="16" y1="15" x2="82" y2="15" stroke="#D9383A" stroke-width="2.4" stroke-linecap="round"/>
-    <text x="49" y="33" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="9" fill="#DCE8F8" letter-spacing="0.5">NO RE-ELECTION</text>
+    <text x="49" y="33" text-anchor="middle" font-family="Bahnschrift,Arial,sans-serif" font-weight="700" font-size="9" fill="#DCE8F8" letter-spacing="0.4">NO RE-ELECTION</text>
   </g>
 </svg>"""
 
@@ -76,20 +74,18 @@ def svg_ljubljana() -> str:
   <rect x="0" y="0" width="220" height="4" fill="#FFFFFF"/>
   <rect x="0" y="4" width="220" height="4" fill="#005DA4"/>
   <rect x="0" y="8" width="220" height="4" fill="#ED1C24"/>
-  <!-- Ballot box in upper 46px -->
   <g transform="translate(20,14)">
     <rect x="0" y="14" width="54" height="22" rx="2" fill="#FFFFFF" stroke="#152542" stroke-width="1.6"/>
     <rect x="10" y="17" width="34" height="3.5" rx="1" fill="#152542"/>
     <polygon points="17,0 39,3 35,19 13,16" fill="#FFF8DC" stroke="#152542" stroke-width="1.3"/>
     <path d="M21,8 L25,11 L32,5" fill="none" stroke="#1F7A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <!-- 20% turnout bar -->
   <g transform="translate(92,15)">
-    <text x="0" y="8" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="9" fill="#152542">BINDING THRESHOLD</text>
+    <text x="0" y="8" font-family="Bahnschrift,Arial,sans-serif" font-weight="700" font-size="9" fill="#152542">BINDING THRESHOLD</text>
     <rect x="0" y="12" width="110" height="14" rx="2.5" fill="#D5DFE8" stroke="#8CA0B5" stroke-width="1"/>
     <rect x="0" y="12" width="28" height="14" rx="2.5" fill="#1B5E96"/>
     <line x1="28" y1="10" x2="28" y2="28" stroke="#C01E24" stroke-width="2"/>
-    <text x="34" y="23" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="10.2" fill="#152542">20% MIN</text>
+    <text x="34" y="23" font-family="Bahnschrift,Arial,sans-serif" font-weight="700" font-size="10.2" fill="#152542">20% MIN</text>
   </g>
 </svg>"""
 
@@ -112,7 +108,7 @@ def svg_baikal() -> str:
   <rect x="134" y="6" width="76" height="20" rx="3" fill="#152542"/>
   <text x="172" y="20" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="12.5" fill="#F2BE38">M 6.0</text>
   <rect x="134" y="29" width="76" height="14" rx="2.5" fill="#1F7A3E"/>
-  <text x="172" y="39" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="8" fill="#FFFFFF">0 CASUALTIES</text>
+  <text x="172" y="39" text-anchor="middle" font-family="Bahnschrift,Arial,sans-serif" font-weight="700" font-size="8.2" fill="#FFFFFF">0 CASUALTIES</text>
 </svg>"""
 
 
@@ -124,26 +120,26 @@ def svg_mercosur() -> str:
     <ellipse cx="110" cy="30" rx="95" ry="26"/>
     <line x1="15" y1="30" x2="205" y2="30"/>
   </g>
-  <g transform="translate(18,16)">
-    <rect width="74" height="27" rx="4" fill="#184E5E" stroke="#53B89A" stroke-width="1.2"/>
-    <text x="37" y="12" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="9.5" fill="#7CE0BE">MERCOSUR</text>
-    <text x="37" y="22" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="8.2" fill="#FFFFFF">270M PEOPLE</text>
+  <g transform="translate(18,15)">
+    <rect width="74" height="26" rx="4" fill="#184E5E" stroke="#53B89A" stroke-width="1.2"/>
+    <text x="37" y="11.5" text-anchor="middle" font-family="Bahnschrift,Arial,sans-serif" font-weight="700" font-size="9.5" fill="#7CE0BE">MERCOSUR</text>
+    <text x="37" y="21.5" text-anchor="middle" font-family="Bahnschrift,Arial,sans-serif" font-weight="700" font-size="8.2" fill="#FFFFFF">270M PEOPLE</text>
   </g>
-  <g transform="translate(128,16)">
-    <rect width="74" height="27" rx="4" fill="#184E5E" stroke="#F2BE38" stroke-width="1.2"/>
-    <text x="37" y="12" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="9.5" fill="#F2BE38">S. KOREA</text>
-    <text x="37" y="22" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="8.2" fill="#FFFFFF">FTA TALKS</text>
+  <g transform="translate(128,15)">
+    <rect width="74" height="26" rx="4" fill="#184E5E" stroke="#F2BE38" stroke-width="1.2"/>
+    <text x="37" y="11.5" text-anchor="middle" font-family="Bahnschrift,Arial,sans-serif" font-weight="700" font-size="9.5" fill="#F2BE38">S. KOREA</text>
+    <text x="37" y="21.5" text-anchor="middle" font-family="Bahnschrift,Arial,sans-serif" font-weight="700" font-size="8.2" fill="#FFFFFF">FTA TALKS</text>
   </g>
-  <path d="M92,29 Q110,16 128,29" fill="none" stroke="#F2BE38" stroke-width="2" stroke-dasharray="4,2"/>
-  <polygon points="128,29 121,25 123,32" fill="#F2BE38"/>
-  <rect x="62" y="44" width="96" height="11" rx="2.5" fill="#1F7A3E"/>
-  <text x="110" y="52" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="700" font-size="7.5" fill="#FFFFFF">5-YR HIATUS ENDED</text>
+  <path d="M92,28 Q110,15 128,28" fill="none" stroke="#F2BE38" stroke-width="2" stroke-dasharray="4,2"/>
+  <polygon points="128,28 121,24 123,31" fill="#F2BE38"/>
+  <rect x="62" y="42" width="96" height="10" rx="2" fill="#1F7A3E"/>
+  <text x="110" y="49.5" text-anchor="middle" font-family="Bahnschrift,Arial,sans-serif" font-weight="700" font-size="7.4" fill="#FFFFFF">5-YR HIATUS ENDED</text>
 </svg>"""
 
 
 def build_world_map_svg(pins: list[dict[str, Any]]) -> str:
     """Project Natural Earth 110m land polygons and place 13 non-overlapping numbered pins."""
-    w, h = 248.0, 166.0
+    w, h = 244.0, 162.0
     lon_min, lon_max = -128.0, 168.0
     lat_min, lat_max = -56.0, 74.0
 
@@ -236,7 +232,7 @@ def build_world_map_svg(pins: list[dict[str, Any]]) -> str:
         pin_els.append(
             f'<g transform="translate({item["x"]:.1f},{item["y"]:.1f})">'
             f'<circle r="6.5" fill="{item["color"]}" stroke="#FFFFFF" stroke-width="1.3"/>'
-            f'<text y="2.8" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="7.8" fill="#FFFFFF">{item["id"]}</text>'
+            f'<text y="2.8" text-anchor="middle" font-family="Bahnschrift,Arial,sans-serif" font-weight="700" font-size="8" fill="#FFFFFF">{item["id"]}</text>'
             f"</g>"
         )
 
@@ -251,7 +247,7 @@ def build_world_map_svg(pins: list[dict[str, Any]]) -> str:
 
 
 def main() -> None:
-    """Assemble HTML, render via headless Chrome, run DOM audit, and optimize entry.png."""
+    """Assemble HTML, run DOM audit, render 2x supersampled PNG, sharpen & optimize entry.png."""
     BUILD_TMP.mkdir(parents=True, exist_ok=True)
 
     numbers = [
@@ -274,7 +270,7 @@ def main() -> None:
             "kcolor": "#B81D24",
             "headline": "Israeli strike kills Hamas military chief in Gaza",
             "summary": "Pre-dawn blast hits an apartment block; Israel and Hamas both confirm Nafiz Sobaih died with three aides.",
-            "why": "5th Hamas military chief killed since Oct '23.",
+            "why": "5th Hamas military chief killed since 2023.",
             "source": "Sun 6 Dec · AP · Times of Israel · Hamas",
             "art": img_data_uri("art_01_gaza.png"),
             "lon": 34.47,
@@ -290,7 +286,7 @@ def main() -> None:
             "kcolor": "#1B5E96",
             "headline": "Russia sends 127 drones; Kyiv hits fuel plant",
             "summary": "Ukraine downs or jams 117 drones on Armed Forces Day; Ukrainian drones ignite a missile-fuel plant in Tver.",
-            "why": "Winter grid strikes intensify on both sides.",
+            "why": "Winter grid strikes intensify both sides.",
             "source": "Sun 6 Dec · Ukraine Air Force · Tver Gov. · Ukrinform",
             "art": img_data_uri("art_02_ukraine.png"),
             "lon": 30.52,
@@ -306,7 +302,7 @@ def main() -> None:
             "kcolor": "#B81D24",
             "headline": "Eisenkot hits coalition deadline to oust Netanyahu",
             "summary": "Opposition leader's 28-day mandate ends at midnight; his 47-seat bloc eyes ultra-Orthodox or minority support.",
-            "why": "Knesset vote within 7 days could end his rule.",
+            "why": "Knesset vote in 7 days could end rule.",
             "source": "Sun 6 Dec · AP · Guardian · Times of Israel",
             "art": img_data_uri("art_03_jerusalem.png"),
             "lon": 35.21,
@@ -323,7 +319,7 @@ def main() -> None:
             "kicker": "UNITED STATES · POLITICS",
             "kcolor": "#1B5E96",
             "headline": "Schumer will not seek re-election in 2028",
-            "deck": "Senate Democratic leader says \"time to pass the torch.\"",
+            "deck": "Senate Dem leader to \"pass the torch.\"",
             "source": "Sun · Washington Post · CBS · NPR",
             "svg": svg_washington(),
             "lon": -77.04,
@@ -337,7 +333,7 @@ def main() -> None:
             "kicker": "SLOVENIA · REFERENDUM",
             "kcolor": "#1B5E96",
             "headline": "Slovenians vote on PM Janša's reform laws",
-            "deck": "Unions forced ballot on tax, health & pension overhaul.",
+            "deck": "Unions forced tax & health overhaul vote.",
             "source": "Sun · DVK · STA · AP",
             "svg": svg_ljubljana(),
             "lon": 14.51,
@@ -351,7 +347,7 @@ def main() -> None:
             "kicker": "AFRICA · WAR",
             "kcolor": "#1F7A3E",
             "headline": "Sudan army says drone destroyed RSF plane",
-            "deck": "Dawn strike hits Il-76TD unloading arms at Nyala.",
+            "deck": "Dawn strike hits Il-76TD at Nyala airport.",
             "source": "Sun · Sudan Tribune · SAF",
             "art": img_data_uri("art_06_sudan.png"),
             "lon": 24.88,
@@ -365,7 +361,7 @@ def main() -> None:
             "kicker": "AFRICA · HEALTH",
             "kcolor": "#C57B14",
             "headline": "WHO: Attack kills 2 Ebola supply drivers",
-            "deck": "Tedros warns Ituri & N. Kivu violence stalls care.",
+            "deck": "Ituri & N. Kivu violence stalls Ebola care.",
             "source": "Sun · WHO · UN News",
             "art": img_data_uri("art_07_drc.png"),
             "lon": 29.50,
@@ -379,7 +375,7 @@ def main() -> None:
             "kicker": "RUSSIA · EARTHQUAKE",
             "kcolor": "#1B5E96",
             "headline": "M 6.0 earthquake strikes Lake Baikal",
-            "deck": "06:43 UTC tremor near Buguldeika; 0 casualties.",
+            "deck": "06:43 UTC near Buguldeika; 0 casualties.",
             "source": "Sun · EMERCOM · Anadolu",
             "svg": svg_baikal(),
             "lon": 106.50,
@@ -396,7 +392,7 @@ def main() -> None:
             "kicker": "SOUTH AMERICA · TRADE",
             "kcolor": "#1B5E96",
             "headline": "Korea & Mercosur resume FTA talks",
-            "deck": "Trade talks restart after a five-year freeze.",
+            "deck": "Trade talks restart after 5-year freeze.",
             "source": "Sun · Korea Trade Min. · WAM",
             "svg": svg_mercosur(),
             "lon": -56.16,
@@ -410,7 +406,7 @@ def main() -> None:
             "kicker": "MEXICO · PROTESTS",
             "kcolor": "#C57B14",
             "headline": "\"Marea Mexicana\" rallies back voting body",
-            "deck": "Civic marches across cities defend INE autonomy.",
+            "deck": "Marches across cities back INE autonomy.",
             "source": "Sun · El País · Claro Sports",
             "art": img_data_uri("art_10_mexico.png"),
             "lon": -99.13,
@@ -424,7 +420,7 @@ def main() -> None:
             "kicker": "ASIA · DISASTER",
             "kcolor": "#B81D24",
             "headline": "Pre-dawn market collapse kills 2+",
-            "deck": "Two-story Singosari market falls in East Java.",
+            "deck": "Singosari market roof falls in East Java.",
             "source": "Sun · AP · Straits Times",
             "art": img_data_uri("art_11_malang.png"),
             "lon": 112.63,
@@ -438,7 +434,7 @@ def main() -> None:
             "kicker": "AUSTRALIA · MEMORIAL",
             "kcolor": "#1F7A3E",
             "headline": "Thousands mourn at Bondi Beach vigil",
-            "deck": "Marks Hebrew-calendar year since Hanukkah attack.",
+            "deck": "1 Hebrew year since Hanukkah attack.",
             "source": "Sun · NSW Gov · Independent",
             "art": img_data_uri("art_12_sydney.png"),
             "lon": 151.21,
@@ -452,7 +448,7 @@ def main() -> None:
             "kicker": "SPORTS · FORMULA 1",
             "kcolor": "#1F7A3E",
             "headline": "Verstappen wins F1 finale on lap 57",
-            "deck": "Beats Piastri; Antonelli 3rd; race extended to 2040.",
+            "deck": "Beats Piastri; Antonelli 3rd; deal to 2040.",
             "source": "Sun · Formula 1 · Crash.net",
             "art": img_data_uri("art_13_abudhabi.png"),
             "lon": 54.60,
@@ -464,9 +460,9 @@ def main() -> None:
         (14, "OFFICIAL", "IMF", "Staff deal unlocks $1.6B for Ukraine under EFF", "IMF"),
         (15, "CONFIRMED", "Doha", "UN chief Guterres meets Iran FM on Hormuz", "AP"),
         (16, "OFFICIAL", "Nicosia", "N. Cyprus holds first joint snap & local vote", "AA"),
-        (17, "OFFICIAL", "Vatican", "Pope Leo XIV urges Gaza aid & Ukraine peace", "Vatican"),
+        (17, "OFFICIAL", "Vatican", "Pope Leo urges Gaza aid & Ukraine peace", "Vatican"),
         (18, "CONFIRMED", "Rome", "Meloni hosts Le Pen at Atreju, 1st talks in 10 yrs", "AJ"),
-        (19, "OFFICIAL", "Riyadh", "Coalition downs Houthi drones; hits Sanaa", "Arab News"),
+        (19, "OFFICIAL", "Riyadh", "Coalition downs Houthi drones; Sanaa hit", "Arab News"),
         (20, "CONFIRMED", "Beirut", "Hezbollah clashes continue; 80+ security hurt", "AJ"),
         (21, "OFFICIAL", "Fujian", "China detains 5 after Sat tunnel fire kills 26", "NPR"),
         (22, "REPORTED", "Plateau", "Nigeria Barkin Ladi raids toll hits at least 80", "AJ"),
@@ -474,16 +470,16 @@ def main() -> None:
     ]
 
     briefs_right = [
-        (24, "OFFICIAL", "DR Congo", "US, EU & UK condemn FRN Ruzizi push", "France MFA"),
+        (24, "OFFICIAL", "DR Congo", "US, EU & UK condemn FRN offensive", "France MFA"),
         (25, "OFFICIAL", "Madurai", "Modi prays at Thiruparankundram & rallies", "Hindu"),
         (26, "OFFICIAL", "Helsinki", "Finland marks 109th Independence Day", "Presidency"),
         (27, "OFFICIAL", "Narva", "France pledges 50% cut to Russian tourist visas", "AJ"),
         (28, "OFFICIAL", "Quito", "Ecuador El Niño floods: 38 dead, 165,000 hit", "SNGR"),
         (29, "OFFICIAL", "Lima", "Pan-Am Pelota opens in Lima with 13 nations", "Alma"),
-        (30, "OFFICIAL", "Cape Town", "South Africa men & Australia women win SVNS", "SVNS"),
+        (30, "OFFICIAL", "Cape Town", "SA men & Australia women win SVNS", "SVNS"),
         (31, "OFFICIAL", "Belfast", "UEFA holds Euro 2028 draw for 54 nations", "UEFA"),
-        (32, "OFFICIAL", "Geneva", "Chess Game 10 live; Sindarov led 5½–3½ after 9", "FIDE"),
-        (33, "REPORTED", "Climate", "AGU-eve study: rocket emissions 4× in 2020–25", "Eos"),
+        (32, "OFFICIAL", "Geneva", "Game 10 live; Sindarov led 5½–3½ after 9", "FIDE"),
+        (33, "REPORTED", "Climate", "Study: rocket emissions 4× in 2020–25", "Eos"),
     ]
 
     all_pins = [{"id": c["id"], "status": c["status"], "lon": c["lon"], "lat": c["lat"]} for c in heroes + row2 + row3]
@@ -575,9 +571,11 @@ def main() -> None:
     height: 1024px;
     overflow: hidden;
     background: #FAF8F2;
-    color: #1A1D24;
-    font-family: "Segoe UI", Arial, sans-serif;
+    color: #11151C;
+    font-family: "Bahnschrift", "Arial Narrow", Arial, sans-serif;
+    font-variation-settings: "wdth" 86, "wght" 470;
     font-variant-numeric: tabular-nums lining-nums;
+    -webkit-font-smoothing: antialiased;
   }}
   .page {{
     width: 1024px;
@@ -588,7 +586,7 @@ def main() -> None:
   }}
   .content {{
     flex: 1;
-    padding: 5px 7px 4px 7px;
+    padding: 4px 7px 4px 7px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -615,39 +613,39 @@ def main() -> None:
     padding-bottom: 3px;
   }}
   .mast-kicker {{
-    font-size: 10.2px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
+    font-size: 11px;
+    font-variation-settings: "wdth" 88, "wght" 700;
+    letter-spacing: 0.7px;
     color: #F2BE38;
     margin-bottom: 1px;
   }}
   .mast-date {{
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 54px;
+    font-size: 55px;
     font-weight: 700;
-    line-height: 0.96;
+    line-height: 0.95;
     letter-spacing: -0.7px;
     color: #FFFFFF;
   }}
   .mast-right {{
     text-align: right;
-    line-height: 1.15;
+    line-height: 1.12;
   }}
   .mast-count {{
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 30px;
+    font-size: 31px;
     font-weight: 700;
     color: #FFFFFF;
   }}
   .mast-meta {{
-    font-size: 10.2px;
-    font-weight: 700;
+    font-size: 11px;
+    font-variation-settings: "wdth" 88, "wght" 700;
     letter-spacing: 0.4px;
     color: #F2BE38;
   }}
   .mast-ticker {{
-    font-size: 12.2px;
-    font-weight: 700;
+    font-size: 13px;
+    font-variation-settings: "wdth" 88, "wght" 700;
     color: #FFFFFF;
     white-space: nowrap;
     overflow: hidden;
@@ -660,17 +658,17 @@ def main() -> None:
     display: flex;
     border: 1px solid #CFC8BA;
     background: #FFFFFF;
-    height: 48px;
+    height: 49px;
     flex-shrink: 0;
   }}
   .num-lead {{
     width: 86px;
     background: #C01E24;
     color: #FFFFFF;
-    font-weight: 800;
-    font-size: 11px;
-    line-height: 1.12;
-    letter-spacing: 0.4px;
+    font-variation-settings: "wdth" 88, "wght" 700;
+    font-size: 11.5px;
+    line-height: 1.1;
+    letter-spacing: 0.3px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -693,28 +691,28 @@ def main() -> None:
   }}
   .num-val {{
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 24px;
+    font-size: 25px;
     font-weight: 700;
     line-height: 1.02;
     letter-spacing: -0.4px;
     color: #152542;
   }}
   .num-pin {{
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
     border-radius: 50%;
     background: #152542;
     color: #FFFFFF;
-    font-size: 9.5px;
-    font-weight: 800;
+    font-size: 10.5px;
+    font-variation-settings: "wdth" 86, "wght" 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }}
   .num-lbl {{
-    font-size: 10.5px;
-    color: #3D4350;
+    font-size: 11.5px;
+    color: #222730;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -732,15 +730,15 @@ def main() -> None:
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
+    font-size: 11.8px;
+    font-variation-settings: "wdth" 88, "wght" 700;
+    letter-spacing: 0.25px;
   }}
   .loc-pill.sm {{
     top: 4px;
     left: 4px;
     padding: 1px 5px 1px 2.5px;
-    font-size: 9.2px;
+    font-size: 10.2px;
     gap: 3px;
   }}
   .pin-dot {{
@@ -749,16 +747,16 @@ def main() -> None:
     border-radius: 50%;
     background: #FFFFFF;
     color: #152542;
-    font-size: 10.5px;
-    font-weight: 900;
+    font-size: 11px;
+    font-variation-settings: "wdth" 86, "wght" 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }}
   .pin-dot.sm {{
-    width: 13px;
-    height: 13px;
-    font-size: 8.8px;
+    width: 14px;
+    height: 14px;
+    font-size: 9.5px;
   }}
   .top-badge {{
     position: absolute;
@@ -766,10 +764,10 @@ def main() -> None:
     right: 5px;
     background: #B81D24;
     color: #FFFFFF;
-    font-size: 9.2px;
-    font-weight: 800;
-    letter-spacing: 0.4px;
-    padding: 2px 5px;
+    font-size: 10.2px;
+    font-variation-settings: "wdth" 88, "wght" 700;
+    letter-spacing: 0.3px;
+    padding: 2px 5.5px;
     border-radius: 2px;
   }}
   .cap-band {{
@@ -777,39 +775,39 @@ def main() -> None:
     left: 0;
     right: 0;
     bottom: 0;
-    height: 23px;
-    background: rgba(15, 28, 52, 0.93);
+    height: 24px;
+    background: rgba(15, 28, 52, 0.94);
     padding: 0 6px;
     display: flex;
     align-items: center;
     justify-content: space-between;
   }}
   .cap-band.sm {{
-    height: 19px;
+    height: 21px;
     padding: 0 5px;
   }}
   .status-pill {{
     color: #FFFFFF;
-    border: 1px solid rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.85);
     border-radius: 2px;
-    font-size: 9.2px;
-    font-weight: 800;
-    letter-spacing: 0.4px;
+    font-size: 10.2px;
+    font-variation-settings: "wdth" 88, "wght" 700;
+    letter-spacing: 0.35px;
     padding: 1px 4.5px;
-    line-height: 1.1;
+    line-height: 1.08;
   }}
   .status-pill.small {{
-    font-size: 8.2px;
+    font-size: 9.2px;
     padding: 0.5px 3.5px;
   }}
   .cap-callout {{
     color: #F2BE38;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
+    font-size: 14px;
+    font-variation-settings: "wdth" 88, "wght" 700;
+    letter-spacing: 0.2px;
   }}
   .cap-callout.sm {{
-    font-size: 9.8px;
+    font-size: 11.5px;
   }}
 
   /* Hero Row */
@@ -829,7 +827,7 @@ def main() -> None:
   }}
   .hero-art {{
     position: relative;
-    height: 112px;
+    height: 108px;
     flex-shrink: 0;
     overflow: hidden;
     background: #152542;
@@ -841,7 +839,7 @@ def main() -> None:
     display: block;
   }}
   .hero-body {{
-    padding: 5px 8px 4px 8px;
+    padding: 4px 8px 4px 8px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -849,44 +847,45 @@ def main() -> None:
     min-height: 0;
   }}
   .kicker {{
-    font-size: 10.2px;
-    font-weight: 800;
-    letter-spacing: 0.55px;
+    font-size: 11.8px;
+    font-variation-settings: "wdth" 88, "wght" 700;
+    letter-spacing: 0.45px;
   }}
   .kicker.sm {{
-    font-size: 8.8px;
-    letter-spacing: 0.4px;
+    font-size: 10.6px;
+    letter-spacing: 0.35px;
   }}
   .hero-hl {{
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 21.5px;
+    font-size: 22px;
     font-weight: 700;
-    line-height: 1.09;
+    line-height: 1.07;
     color: #11151C;
-    margin: 1px 0 2px 0;
+    margin: 1px 0;
   }}
   .hero-sum {{
-    font-size: 11.4px;
-    line-height: 1.22;
-    color: #2B303A;
+    font-size: 13px;
+    line-height: 1.18;
+    color: #11151C;
   }}
   .why-row {{
-    font-size: 10.6px;
-    line-height: 1.2;
-    color: #2B303A;
+    font-family: "Arial Narrow", "Bahnschrift", Arial, sans-serif;
+    font-size: 11.8px;
+    line-height: 1.18;
+    color: #11151C;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }}
   .why-tag {{
     color: #C01E24;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 0.2px;
     margin-right: 3px;
   }}
   .src-row {{
-    font-size: 9.6px;
-    color: #6B7280;
+    font-size: 11px;
+    color: #454D5B;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -897,7 +896,7 @@ def main() -> None:
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 6px;
-    height: 156px;
+    height: 155px;
     flex-shrink: 0;
   }}
   .sm-card {{
@@ -921,7 +920,7 @@ def main() -> None:
     display: block;
   }}
   .sm-body {{
-    padding: 4px 6px 3px 6px;
+    padding: 3.5px 6px 3px 6px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -930,26 +929,31 @@ def main() -> None:
   }}
   .sm-hl {{
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 14.8px;
+    font-size: 15.8px;
     font-weight: 700;
-    line-height: 1.08;
+    line-height: 1.06;
     color: #11151C;
   }}
   .sm-deck {{
-    font-size: 10.5px;
+    font-family: "Arial Narrow", "Bahnschrift", Arial, sans-serif;
+    font-size: 11.8px;
     line-height: 1.15;
-    color: #363C48;
+    color: #11151C;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }}
   .src-row.sm {{
-    font-size: 9px;
+    font-size: 10.6px;
+    color: #454D5B;
   }}
 
   /* Bottom Split: Map + Briefs */
   .bottom-split {{
     display: grid;
-    grid-template-columns: 254px 1fr;
+    grid-template-columns: 250px 1fr;
     gap: 6px;
-    height: 196px;
+    height: 194px;
     flex-shrink: 0;
   }}
   .panel {{
@@ -968,14 +972,14 @@ def main() -> None:
     flex-shrink: 0;
   }}
   .panel-title {{
-    font-size: 11.5px;
-    font-weight: 800;
-    letter-spacing: 0.4px;
+    font-size: 12.5px;
+    font-variation-settings: "wdth" 88, "wght" 700;
+    letter-spacing: 0.35px;
     color: #C01E24;
   }}
   .panel-sub {{
-    font-size: 9.6px;
-    color: #5C6370;
+    font-size: 10.8px;
+    color: #454D5B;
   }}
   .map-wrap {{
     flex: 1;
@@ -987,7 +991,7 @@ def main() -> None:
     flex: 1;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 7px;
     align-content: space-between;
     min-height: 0;
   }}
@@ -1001,69 +1005,74 @@ def main() -> None:
   .brief-item {{
     display: flex;
     align-items: center;
-    gap: 3.5px;
-    font-size: 10.8px;
-    line-height: 1.16;
+    gap: 3px;
+    font-family: "Arial Narrow", "Bahnschrift", Arial, sans-serif;
+    font-size: 12.6px;
+    line-height: 1.12;
     white-space: nowrap;
     overflow: hidden;
   }}
   .sq {{
-    width: 6.5px;
-    height: 6.5px;
+    width: 7px;
+    height: 7px;
     flex-shrink: 0;
     border-radius: 1px;
   }}
   .b-num {{
-    font-weight: 800;
+    font-weight: 700;
     color: #152542;
-    width: 14px;
+    width: 15px;
     flex-shrink: 0;
   }}
   .b-loc {{
-    font-weight: 800;
+    font-weight: 700;
     color: #11151C;
     flex-shrink: 0;
   }}
   .b-txt {{
-    color: #242933;
+    color: #11151C;
     overflow: hidden;
     text-overflow: ellipsis;
   }}
   .b-src {{
-    color: #6B7280;
-    font-size: 9.5px;
+    color: #454D5B;
+    font-size: 11.2px;
   }}
 
   /* Footer: DATE CHECK + HOW SURE */
   .date-check {{
     border: 1.5px solid #C01E24;
     background: #FDF5F5;
-    padding: 4px 8px;
-    font-size: 10.1px;
-    line-height: 1.24;
-    color: #1F242D;
+    padding: 3.5px 8px;
+    font-size: 11.4px;
+    font-variation-settings: "wdth" 82, "wght" 470;
+    line-height: 1.22;
+    color: #11151C;
     flex-shrink: 0;
+  }}
+  .date-check strong {{
+    font-variation-settings: "wdth" 82, "wght" 700;
   }}
   .dc-badge {{
     display: inline-block;
     background: #C01E24;
     color: #FFFFFF;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 0.4px;
-    padding: 0.5px 4px;
+    font-size: 10px;
+    font-variation-settings: "wdth" 86, "wght" 700;
+    letter-spacing: 0.35px;
+    padding: 0.5px 4.5px;
     border-radius: 2px;
     margin-right: 4px;
   }}
-  .dc-red {{ color: #B81D24; font-weight: 700; }}
+  .dc-red {{ color: #B81D24; font-variation-settings: "wdth" 82, "wght" 700; }}
   .legend-bar {{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 10px;
-    color: #3D4350;
+    font-size: 11.2px;
+    color: #11151C;
     padding: 0 2px;
-    height: 19px;
+    height: 20px;
     flex-shrink: 0;
   }}
   .legend-left {{
@@ -1072,9 +1081,9 @@ def main() -> None:
     gap: 10px;
   }}
   .leg-title {{
-    font-weight: 800;
+    font-variation-settings: "wdth" 88, "wght" 700;
     color: #152542;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.35px;
   }}
   .leg-item {{
     display: inline-flex;
@@ -1082,8 +1091,8 @@ def main() -> None:
     gap: 4px;
   }}
   .legend-right {{
-    font-size: 9.5px;
-    color: #6B7280;
+    font-size: 10.6px;
+    color: #454D5B;
   }}
   #audit-json {{ display: none; }}
 </style>
@@ -1183,6 +1192,15 @@ def main() -> None:
       idx: i + 1,
       clipped: el.scrollWidth > el.clientWidth + 1
     }}));
+    const decks = Array.from(document.querySelectorAll('.sm-deck')).map((el, i) => ({{
+      idx: i + 4,
+      clipped: el.scrollWidth > el.clientWidth + 1
+    }}));
+    const nums = Array.from(document.querySelectorAll('.num-lbl')).map((el, i) => ({{
+      idx: i + 1,
+      clipped: el.scrollWidth > el.clientWidth + 1
+    }}));
+    const ticker = document.querySelector('.mast-ticker');
     const cardsOverflow = Array.from(document.querySelectorAll('.hero-card, .sm-card')).map((el, i) => ({{
       idx: i + 1,
       overflowY: el.scrollHeight > el.clientHeight + 1
@@ -1190,8 +1208,11 @@ def main() -> None:
     const audit = {{
       pageH: page.scrollHeight,
       pageW: page.scrollWidth,
+      tickerClipped: ticker.scrollWidth > ticker.clientWidth + 1,
+      numsClipped: nums.filter(n => n.clipped),
+      decksClipped: decks.filter(d => d.clipped),
       briefsClipped: briefs.filter(b => b.clipped),
-      briefsWrapped: briefs.filter(b => b.h > 18),
+      briefsWrapped: briefs.filter(b => b.h > 19),
       whysClipped: whys.filter(w => w.clipped),
       srcsClipped: srcs.filter(s => s.clipped),
       cardsOverflow: cardsOverflow.filter(c => c.overflowY)
@@ -1203,7 +1224,7 @@ def main() -> None:
 </html>"""
 
     html_path = BUILD_TMP / "poster.html"
-    raw_png = BUILD_TMP / "raw_1024.png"
+    raw_2048 = BUILD_TMP / "raw_2048.png"
     html_path.write_text(doc, encoding="utf-8")
 
     # 1. Automated DOM layout audit via Chrome --dump-dom
@@ -1223,28 +1244,35 @@ def main() -> None:
     audit = json.loads(html.unescape(m.group(1)))
     print("DOM AUDIT:", json.dumps(audit))
     assert audit["pageH"] <= 1024 and audit["pageW"] <= 1024, f"Page overflow: {audit['pageW']}x{audit['pageH']}"
+    assert not audit["tickerClipped"], "Masthead ticker clipped"
+    assert not audit["numsClipped"], f"Clipped num-lbls: {audit['numsClipped']}"
+    assert not audit["decksClipped"], f"Clipped sm-decks: {audit['decksClipped']}"
     assert not audit["briefsClipped"], f"Clipped briefs: {audit['briefsClipped']}"
     assert not audit["briefsWrapped"], f"Wrapped briefs: {audit['briefsWrapped']}"
     assert not audit["whysClipped"], f"Clipped why-rows: {audit['whysClipped']}"
     assert not audit["srcsClipped"], f"Clipped src-rows: {audit['srcsClipped']}"
     assert not audit["cardsOverflow"], f"Card overflow: {audit['cardsOverflow']}"
 
-    # 2. Render 1024x1024 screenshot
+    # 2. Render 2x supersampled screenshot (2048x2048)
     shot_cmd = [
         str(CHROME_EXE),
         "--headless=new",
         "--disable-gpu",
         "--no-sandbox",
         "--hide-scrollbars",
-        "--force-device-scale-factor=1",
+        "--force-device-scale-factor=2",
         "--window-size=1024,1024",
-        f"--screenshot={raw_png}",
+        f"--screenshot={raw_2048}",
         html_path.resolve().as_uri(),
     ]
     subprocess.run(shot_cmd, check=True)
 
-    im = Image.open(raw_png).convert("RGB")
-    assert im.size == (1024, 1024), f"Unexpected size: {im.size}"
+    im_2x = Image.open(raw_2048).convert("RGB")
+    assert im_2x.size == (2048, 2048), f"Unexpected 2x size: {im_2x.size}"
+
+    # Downscale with LANCZOS and apply subtle UnsharpMask for crisp, sharp typography
+    im = im_2x.resize((1024, 1024), Image.Resampling.LANCZOS)
+    im = im.filter(ImageFilter.UnsharpMask(radius=0.65, percent=65, threshold=2))
 
     out_png = REPO_ROOT / "entry.png"
     im.save(out_png, format="PNG", optimize=True)
@@ -1252,14 +1280,14 @@ def main() -> None:
     print(f"Lossless PNG size: {size_png:,} bytes")
 
     if size_png > 1_048_576:
-        out_jpg_buf = BUILD_TMP / "entry_q94.jpg"
-        im.save(out_jpg_buf, format="JPEG", quality=94, optimize=True, subsampling=0)
+        out_jpg_buf = BUILD_TMP / "entry_q95.jpg"
+        im.save(out_jpg_buf, format="JPEG", quality=95, optimize=True, subsampling=0)
         size_jpg = out_jpg_buf.stat().st_size
-        print(f"JPEG q=94 size: {size_jpg:,} bytes")
+        print(f"JPEG q=95 size: {size_jpg:,} bytes")
         if size_jpg <= 1_048_576:
             out_png.write_bytes(out_jpg_buf.read_bytes())
         else:
-            im.save(out_png, format="JPEG", quality=90, optimize=True)
+            im.save(out_png, format="JPEG", quality=92, optimize=True)
 
     final_size = out_png.stat().st_size
     assert final_size <= 1_048_576, f"entry.png too large: {final_size}"
